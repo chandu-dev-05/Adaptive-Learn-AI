@@ -1,4 +1,4 @@
-
+﻿
 import os
 import secrets
 
@@ -228,7 +228,7 @@ def submit(cid):
     )
 
     db.run(
-        "REPLACE INTO results VALUES (?,?,?)",
+        "INSERT INTO results (email, concept, score) VALUES (?,?,?) ON CONFLICT (email, concept) DO UPDATE SET score = EXCLUDED.score",
         (s["email"], cid, score)
     )
     db.run(
@@ -240,3 +240,4 @@ def submit(cid):
    
 if __name__ == "__main__":
     app.run(debug=True)
+

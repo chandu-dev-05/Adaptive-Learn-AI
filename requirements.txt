@@ -3,3 +3,4 @@ scikit-learn
 pymysql
 cryptography
 neo4j
+psycopg[binary]
