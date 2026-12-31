@@ -1,0 +1,5 @@
+flask
+scikit-learn
+pymysql
+cryptography
+neo4j

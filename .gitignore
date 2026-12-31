@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+learn.db
+learn_backup.db
+*.sqlite
+*.sqlite3
+*.db
+learn_backup.db
+__pycache__/
+.env
+venv/
+.venv/
