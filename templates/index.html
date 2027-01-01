@@ -1,0 +1,154 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive Learn AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🎓 Adaptive Learn AI</h1>
+        <p>Your Personalized AI-Powered Learning Journey</p>
+    </header>
+
+    <main>
+        <!-- Login and Registration -->
+        <section id="login-section" class="panel">
+            <h2>Start Learning</h2>
+
+            <form id="login-form">
+                <label for="name">Your Name</label>
+                <input
+                    id="name"
+                    type="text"
+                    placeholder="Enter your name"
+                    required
+                >
+
+                <label for="email">Email Address</label>
+                <input
+                    id="email"
+                    type="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+                <label for="password">Password</label>
+                <input
+                    id="password"
+                    type="password"
+                    minlength="6"
+                    placeholder="Minimum 6 characters"
+                    required
+                >
+
+                <label for="goal">Choose Learning Subject</label>
+                <<select id="goal" required>
+                    <option value="">Select a subject</option>
+                    <option value="AI & Machine Learning">AI & Machine Learning</option>
+                    <option value="Frontend Development">Frontend Development</option>
+                    <option value="Python Programming">Python Programming</option>
+                    <option value="SQL & Database">SQL & Database</option>
+                    <option value="Software Testing">Software Testing</option>
+                    <option value="Web Development">Web Development</option>
+                </select>
+
+                <button type="submit">Start Learning</button>
+            </form>
+
+            <p id="login-message" class="message"></p>
+        </section>
+
+        <!-- Student Dashboard -->
+        <section id="dashboard" hidden>
+
+            <div class="panel welcome-panel">
+                <h2>Welcome, <span id="student-name"></span>!</h2>
+                <p>Your personalized learning dashboard.</p>
+
+                <label for="subject-change">Change Learning Subject</label>
+                <select id="subject-change">
+            <option value="">Select a subject</option>
+            <option value="AI & Machine Learning">AI & Machine Learning</option>
+            <option value="Frontend Development">Frontend Development</option>
+            <option value="Python Programming">Python Programming</option>
+            <option value="SQL & Database">SQL & Database</option>
+            <option value="Software Testing">Software Testing</option>
+            <option value="Web Development">Web Development</option>
+        </select>
+
+                <button id="change-subject" type="button">
+                    Update Subject
+                </button>
+
+                <button id="logout" type="button" class="secondary">
+                    Log Out
+                </button>
+            </div>
+
+            <!-- Learning Path -->
+	    <!-- Knowledge Graph -->
+<div class="panel">
+    <h2>🧠 Knowledge Graph</h2>
+    <p>Explore concepts and their prerequisite connections.</p>
+    <div id="knowledge-graph">
+        Loading knowledge graph...
+    </div>
+</div>
+            <div class="panel">
+                <h2>📚 Your Learning Path</h2>
+                <p>Follow your recommended concepts and complete quizzes.</p>
+
+ <div id="learning-path">
+    Loading your learning path...
+</div>
+
+<div class="panel">
+    <h2>📊 Quiz Performance Analytics</h2>
+
+    <div class="analytics-cards">
+        <div class="analytics-card">
+            <h3>Total Attempts</h3>
+            <p id="total-attempts">0</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Average Score</h3>
+            <p id="average-score">0%</p>
+        </div>
+
+        <div class="analytics-card">
+            <h3>Highest Score</h3>
+            <p id="highest-score">0%</p>
+        </div>
+    </div>
+
+    <h3>Quiz History</h3>
+    <div id="quiz-history">Loading quiz history...</div>
+</div>
+                </div>
+            </div>
+
+            <!-- Quiz -->
+            <div class="panel" id="quiz-panel" hidden>
+                <h2 id="quiz-title">📝 Concept Quiz</h2>
+
+                <form id="quiz-form"></form>
+
+                <p id="quiz-message" class="message"></p>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>Adaptive Learn AI | Learn Smarter, Grow Faster 🚀</p>
+    </footer>
+
+    <script src="/static/script.js"></script>
+
+</body>
+</html>

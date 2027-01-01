@@ -237,7 +237,48 @@ def submit(cid):
 )
     return state(student())
 
-   
+
+@app.get("/api/quiz-history")
+def quiz_history():
+    s = student()
+
+    if not s:
+        return error("Please log in.", 401)
+
+    rows = db.run(
+        """
+        SELECT concept, score, created_at
+        FROM quiz_attempts
+        WHERE email = ?
+        ORDER BY created_at DESC
+        """,
+        (s["email"],)
+    )
+
+    history = []
+
+    for row in rows:
+        concept = engine.BY_ID.get(row["concept"])
+
+        history.append({
+            "concept": concept["name"] if concept else row["concept"],
+            "score": row["score"],
+            "date": str(row["created_at"])
+        })
+
+    scores = [row["score"] for row in rows]
+
+    analytics = {
+        "total_attempts": len(scores),
+        "average_score": round(sum(scores) / len(scores), 1) if scores else 0,
+        "highest_score": max(scores) if scores else 0
+    }
+
+    return jsonify({
+        "history": history,
+        "analytics": analytics
+    })
+
 if __name__ == "__main__":
     app.run(debug=True)
 
